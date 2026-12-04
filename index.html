@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小树 | 个人作品集</title>
+<meta name="description" content="小树的个人作品集：前端学习项目、技能栈与联系方式。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<style>
+  :root{
+    --bg:#0e1116;
+    --bg-soft:#151a22;
+    --card:#171d26;
+    --line:#242c38;
+    --text:#e6ebf2;
+    --muted:#94a1b2;
+    --accent:#4ade80;
+    --accent-2:#38bdf8;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* 导航 */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(12px);
+    background:rgba(14,17,22,.78);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+
+  /* 首屏 */
+  .hero{padding:96px 0 72px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;
+    background:radial-gradient(circle,rgba(74,222,128,.18),transparent 65%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;color:var(--accent);
+    border:1px solid rgba(74,222,128,.3);
+    background:rgba(74,222,128,.08);
+    padding:5px 12px;border-radius:999px;margin-bottom:24px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(32px,6vw,52px);line-height:1.2;letter-spacing:-.5px;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:17px;color:var(--muted);max-width:560px;margin-bottom:34px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 24px;border-radius:10px;font-size:15px;
+    border:1px solid var(--line);transition:.2s;
+  }
+  .btn.primary{background:var(--accent);color:#08110c;border-color:var(--accent);font-weight:600}
+  .btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.ghost:hover{border-color:#3a4657;background:var(--bg-soft)}
+
+  /* 通用区块 */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:22px;margin-bottom:8px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:32px}
+
+  /* 关于 */
+  .about p{color:#c3ccd8;margin-bottom:14px}
+  .about p strong{color:var(--text)}
+
+  /* 技能 */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    font-size:13px;padding:7px 14px;border-radius:8px;
+    background:var(--bg-soft);border:1px solid var(--line);color:#c3ccd8;
+  }
+  .chip b{color:var(--accent-2);font-weight:600}
+
+  /* 项目 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;transition:.22s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:#33404f}
+  .card h3{font-size:16px;margin-bottom:10px}
+  .card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .stack{display:flex;gap:8px;flex-wrap:wrap}
+  .stack span{font-size:11px;color:var(--accent-2);background:rgba(56,189,248,.1);padding:3px 9px;border-radius:6px}
+
+  /* 联系 */
+  .contact-box{
+    background:linear-gradient(135deg,rgba(74,222,128,.09),rgba(56,189,248,.06));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:40px;text-align:center;
+  }
+  .contact-box p{color:var(--muted);margin-bottom:22px}
+  .mail{font-size:18px;color:var(--accent);font-weight:600;word-break:break-all}
+
+  footer{
+    padding:34px 0 44px;text-align:center;color:#5d6a7a;font-size:13px;
+    border-top:1px solid var(--line);
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .hero{padding:64px 0 48px}
+    section{padding:48px 0}
+    .contact-box{padding:28px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">小树<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
+      <a href="#projects">项目</a>
+      <a href="#contact">联系</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 首屏：把名字和一句话介绍改成你自己的 ===== -->
+  <div class="hero">
+    <div class="tag"><i class="dot"></i>正在学习前端与 Web 开发</div>
+    <h1>你好，我是 <em>小树</em><br>一个喜欢折腾的开发者</h1>
+    <p class="lead">
+      我用 HTML、CSS 和 JavaScript 做网页，也在一路学习 Git、命令行和后端基础。
+      这个站点本身就是我的第一个练习作品——从写代码到部署上线，全部自己动手。
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">看看我的项目</a>
+      <a class="btn ghost" href="https://github.com/xiaoshu0712" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <!-- ===== 关于 ===== -->
+  <section id="about">
+    <h2>关于我</h2>
+    <p class="sub">Who am I</p>
+    <div class="about">
+      <p>目前是一名<strong>自学中的 Web 开发者</strong>，从静态页面开始，一步步把基础打牢。</p>
+      <p>习惯用“做一个能跑起来的东西”来学习：遇到不懂的就去查文档、读别人的代码，把思路记成笔记。</p>
+      <p>近期目标是把一个完整的小型全栈项目做完——包含前端页面、数据接口和部署上线。</p>
+    </div>
+  </section>
+
+  <!-- ===== 技能 ===== -->
+  <section id="skills">
+    <h2>技能栈</h2>
+    <p class="sub">正在使用的工具与技术</p>
+    <div class="chips">
+      <span class="chip"><b>HTML</b> 语义化结构</span>
+      <span class="chip"><b>CSS</b> 布局与响应式</span>
+      <span class="chip"><b>JavaScript</b> 交互逻辑</span>
+      <span class="chip"><b>Git</b> 版本管理</span>
+      <span class="chip"><b>GitHub</b> 协作与托管</span>
+      <span class="chip"><b>Python</b> 脚本与基础语法</span>
+      <span class="chip"><b>Linux</b> 常用命令</span>
+    </div>
+  </section>
+
+  <!-- ===== 项目：把标题、描述、链接换成你自己的 ===== -->
+  <section id="projects">
+    <h2>练习项目</h2>
+    <p class="sub">学习过程中动手做的东西</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>个人作品集站点</h3>
+        <p>你正在看的这个页面。手写 HTML/CSS，做了响应式布局、暗色主题和锚点导航，托管在 GitHub Pages 上。</p>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>GitHub Pages</span></div>
+      </article>
+
+      <article class="card">
+        <h3>待办清单</h3>
+        <p>用原生 JavaScript 实现增删改查与本地存储，练习 DOM 操作和数组方法，刷新页面数据不丢。</p>
+        <div class="stack"><span>JavaScript</span><span>localStorage</span></div>
+      </article>
+
+      <article class="card">
+        <h3>天气查询小工具</h3>
+        <p>调用公开天气接口，根据城市名返回实时温度与天气图标，练习 fetch、异步处理和错误提示。</p>
+        <div class="stack"><span>fetch API</span><span>JSON</span><span>CSS 动画</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== 联系：换成你自己的邮箱 ===== -->
+  <section id="contact">
+    <h2>联系我</h2>
+    <p class="sub">Get in touch</p>
+    <div class="contact-box">
+      <p>有任何想法、合作机会，或者只是想交流学习，都欢迎给我写信。</p>
+      <a class="mail" href="mailto:3467812839@qq.com">3467812839@qq.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> 小树 · 用 HTML 和 CSS 手写</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
